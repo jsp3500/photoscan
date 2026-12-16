@@ -7,6 +7,7 @@ from PIL import Image
 from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QAction, QImage, QPixmap
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QDateEdit,
     QFileDialog,
@@ -302,12 +303,20 @@ class PhotoPage(QWidget):
         self.title_edit.setPlaceholderText("Ex. : Vacances Été 1968")
         form.addRow("Titre :", self.title_edit)
 
+        date_row = QHBoxLayout()
+        self.date_known_check = QCheckBox("Date connue")
+        self.date_known_check.setToolTip(
+            "Cochez pour saisir la date de prise de vue ; décochez pour une date inconnue."
+        )
         self.date_edit = QDateEdit()
         self.date_edit.setCalendarPopup(True)
         self.date_edit.setDisplayFormat("dd/MM/yyyy")
-        self.date_edit.setSpecialValueText(" ")
         self.date_edit.setMinimumDate(date(1000, 1, 1))
-        form.addRow("Date :", self.date_edit)
+        self.date_edit.setEnabled(False)
+        self.date_known_check.toggled.connect(self.date_edit.setEnabled)
+        date_row.addWidget(self.date_known_check)
+        date_row.addWidget(self.date_edit)
+        form.addRow("Date :", date_row)
 
         self.place_edit = QLineEdit()
         self.place_edit.setPlaceholderText("Lieu, adresse, monument…")
@@ -367,10 +376,10 @@ class PhotoPage(QWidget):
         meta = photo.metadata
         self.title_edit.setText(meta.title)
         if meta.date_taken:
+            self.date_known_check.setChecked(True)
             self.date_edit.setDate(meta.date_taken)
-            self.date_edit.setChecked(True)
         else:
-            self.date_edit.setChecked(False)
+            self.date_known_check.setChecked(False)
         self.place_edit.setText(meta.place)
         self.city_edit.setText(meta.city)
         self.country_edit.setText(meta.country)
@@ -389,7 +398,7 @@ class PhotoPage(QWidget):
             return
         meta = photo.metadata
         meta.title = self.title_edit.text().strip()
-        meta.date_taken = self.date_edit.date().toPython() if self.date_edit.isChecked() else None
+        meta.date_taken = self.date_edit.date().toPython() if self.date_known_check.isChecked() else None
         meta.place = self.place_edit.text().strip()
         meta.city = self.city_edit.text().strip()
         meta.country = self.country_edit.text().strip()
