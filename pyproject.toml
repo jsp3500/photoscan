@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photoscan"
+version = "0.1.0"
+description = "Numérisation de photos sur scanner à plat avec détection, séparation et métadonnées automatiques"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.6",
+    "opencv-python-headless>=4.8",
+    "numpy>=1.24",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.gui-scripts]
+photoscan = "photoscan.app:main"
+
+[tool.setuptools.packages.find]
+include = ["photoscan*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
