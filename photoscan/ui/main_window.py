@@ -4,8 +4,8 @@ from __future__ import annotations
 from datetime import date
 
 from PIL import Image
-from PySide6.QtCore import QRect, QSize, Qt, Signal
-from PySide6.QtGui import QAction, QImage, QPixmap, QPoint, QRubberBand
+from PySide6.QtCore import QPoint, QRect, QSize, Qt, Signal
+from PySide6.QtGui import QAction, QImage, QPixmap
 from PySide6.QtWidgets import (
     QComboBox,
     QDateEdit,
@@ -21,6 +21,7 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QPlainTextEdit,
     QPushButton,
+    QRubberBand,
     QSpinBox,
     QSplitter,
     QStackedWidget,
